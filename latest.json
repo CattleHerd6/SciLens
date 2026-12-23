@@ -1,0 +1,11 @@
+{
+  "name": "SciLens",
+  "version": "1.3.4",
+  "date": "2026-12-23",
+  "notes": "低调 SciLens 品牌、微软免费翻译与一手 ORCID 校验",
+  "repo": "CattleHerd6/SciLens",
+  "asset": "SciLens-v1.3.4.zip",
+  "downloadUrl": "https://github.com/CattleHerd6/SciLens/releases/download/v1.3.4/SciLens-v1.3.4.zip",
+  "releaseUrl": "https://github.com/CattleHerd6/SciLens/releases/tag/v1.3.4",
+  "sha256": "1e365108ee0ae453379bb6c1df4ccf4fa43f8d21fe6ae5ce2df21b4351ba719f"
+}
