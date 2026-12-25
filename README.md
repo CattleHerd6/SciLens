@@ -1,10 +1,10 @@
-# SciLens v1.3.4
+# SciLens v1.3.5
 
-面向 **Edge / Chrome Manifest V3** 的学术科研浏览器插件。纯本地离线查表（零会员费、无后端服务器、不限次数），内置 **23,037 本** SCI/SSCI/ESCI/AHCI 期刊数据（含 **近 5 年 2021–2025 IF 走势**、**JIF 百分位**、**Nature Index**、**综述 / Mega-Journal / Under Review 标记**）与 **83 刊** ISO 4 精准缩写规则（**82/83 核心刊支持离线缩写秒查与弹窗速查**）。
+面向 **Edge / Chrome Manifest V3** 的学术科研浏览器插件。纯本地离线查表（零会员费、无后端服务器、不限次数），内置 **23,037 本** SCI/SSCI/ESCI/AHCI 期刊数据（含 **近 5 年 2021–2025 IF 走势**、**JIF 百分位**、**Nature Index**、**综述 / Mega-Journal / Under Review 标记**）与 **153 刊** 独立 ISO 4 精准缩写规则（**150/153 核心刊支持离线缩写秒查与弹窗速查**）。
 
 ---
 
-## 一、 核心功能（v1.3.4）
+## 一、 核心功能（v1.3.5）
 
 1. **10 大主流 SCI 检索平台全适配**（均支持直连及高校 WebVPN / EZproxy）：
    - **Google Scholar**（搜索页 + 学者主页）
@@ -16,10 +16,10 @@
    - **胶囊与详情卡片均支持上下左右 2D 自由拖动**，松手自动记住坐标，跨页面/重启 Edge 均保留上次位置，窗口缩放自动防出界（设置页可一键重置）。
 3. **正文 + SI + Peer Review File 一键下载 & 自动重命名**：
    - 扫描 ACS / Nature / Springer / Elsevier (ScienceDirect) / Wiley / RSC / Cell / Science 等页面的**正文 PDF**、**SI 补充材料**（`.pdf`/`.docx`/`.doc`/`.xlsx`/`.zip`）与 **Peer Review File**，并在详情卡片异步补全后保持展开状态不重置。
-   - 命名规则对齐你的 v4.5 规范：
+   - 命名规则（对齐 ISO 4 文献归档规范）：
      - 正文：`{ISO4} {标题} {通讯作者们}.pdf`
      - SI：`{ISO4} {标题} {通讯作者们} SI.<原后缀>`（多文件自动编号 `SI1` / `SI2`）
-     - 审稿文件：`{ISO4} {标题} {通讯作者们} Peer Review.<原后缀>`（兼容 v4.5 `SKIP(文件名含审稿/Peer Review)`）
+     - 审稿文件：`{ISO4} {标题} {通讯作者们} Peer Review.<原后缀>`
    - 卡片 `Find PDF` 区提供**标题实时微调输入框**与 **`[英]` / `[中]`** 切换按钮，所见即所得预览保存名。
    - **原生下载自动接管（可在设置页开关）**：哪怕你在 ScienceDirect / Wiley 等页面手动点出版社自带的 PDF/SI/Peer Review 下载按钮，插件也会按当前标签页信息自动重命名。
    - **关于下载目录**：浏览器安全限制不允许扩展静默写任意绝对路径；关闭「每次下载强制弹出另存为」时会遵循 Edge 自身 `edge://settings/downloads` 的默认目录或「下载前询问我」设置，开启则会每次弹出文件夹选择框并预填好规范文件名。
@@ -29,19 +29,17 @@
 
 ---
 
-## 二、 在 Edge 中加载 / 从 v1.0 升级
+## 二、 在 Edge / Chrome 中安装与升级
 
 ### 首次安装
-1. 打开 Edge，地址栏输入 `edge://extensions` 回车。
-2. 打开左下角 **“开发人员模式”** 开关。
-3. 点击顶部 **“加载解压缩的扩展”**，选择目录：
-   ```text
-   d:\AIworkspace\科研\学术浏览器插件\extension
-   ```
+1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.5.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
+2. 在浏览器地址栏打开 `edge://extensions` 或 `chrome://extensions`。
+3. 打开 **“开发人员模式 / 开发者模式”** 开关。
+4. 点击 **“加载解压缩的扩展 / 加载已解压的扩展程序”**，选择解压出来的 **`extension`** 文件夹即可。
 
-### 从旧版升级到 v1.3.4
-- 打开 `edge://extensions` 或 `chrome://extensions`，在 **SciLens** 卡片上点击 **“重新加载”**。
-- v1.3.4 改为低调 `SciLens` + `SL` 图标（署名仅保留在设置页底部），新增国内直连微软 Edge 免费翻译通道（`auto` 模式优先顺序：浏览器本地 → 微软 Edge → Google → 大模型），并收紧作者 ORCID 校验（默认仅展示一手可信 ORCID，设置页可选开启灰标推测 `iD?`）。
+### 从旧版升级到 v1.3.5
+- 在扩展弹窗或设置页手动点击「检查更新」，双击 `更新SciLens.bat` 覆盖后点扩展页「重新加载」即可。
+- v1.3.5 优化了卡片底栏与弹窗 SVG 排版、交互浮层收起、设置实时热生效、检索栏重置逻辑、大文件流式下载、更新缓存穿透，并将 ISO 4 缩写规则独立迁入本仓库扩充至 **153 刊**（150/153 离线秒查）。
 
 ---
 
@@ -52,7 +50,7 @@
 - **新锐分区表**：`XR2026-UTF8.csv`（含 `Under Review` 风险标记）。
 - **国际期刊预警名单**：`GJQKYJMD2025.csv`（现行 5 刊独立标红）+ `2020–2024` 历史名单（仅作备注，**不混用**）。
 - **Nature Index**：内置自然指数核心期刊静态表（139 刊匹配入库）。
-- **ISO 4 缩写规则**：自动同步自 `文献命名工具\文献PDF识别重命名工具_20261222_v4.5.py`（83 刊 + 83 条 DOI 规则）。
+- **ISO 4 缩写规则**：独立维护于本仓库 `scripts/iso4_rules.json`（**153 刊** + **151 条 DOI 规则**，重建数据库零外部目录依赖）。
 - 数据来源：开源仓库 `hitfyd/ShowJCR`。
 
 ### 每年 6 月如何更新新版 JCR？
@@ -61,6 +59,12 @@
 ---
 
 ## 四、 版本变更记录
+
+### v1.3.5（2026-12-25）
+- **卡片底栏与弹窗排版**：修复 `.sl-popover-slot` 占位导致右下角按钮偏左的问题；统一卡片右下角与弹窗右上角为等高圆角矢量 SVG 按钮；支持点击空白区域或按 `Esc` 优先关闭浮层；JSON 展开后高亮并自动滚到底部；卡片按 `top` 动态限制 `max-height` 防止拖动靠下时底栏出界。
+- **交互与实时同步**：增加 `chrome.storage.onChanged` 实时同步设置（无需手动刷新）；胶囊态按需预翻中文下载标题；弹窗搜索框自动聚焦并支持点击复制刊名/ISSN；清理检索工具栏与信息按钮中残留的旧标识。
+- **稳定性与下载**：修复检索栏点「重置」后残留「撤稿未核查」灰标；`Scholar` 增加单例 `MutationObserver` 与 `teardown`；同源下载超时覆盖流式响应体，超过 25 MB 的二进制附件嗅探头字节后直接转交后台原生下载。
+- **更新链路与独立规则库**：修复 `jsDelivr` CDN 缓存延迟（返回不高于本地版本时自动向 `raw` / Releases API 复核）；`更新SciLens.bat` 增加临时目录运行拦截与 `Unblock-File`；安装包内附 `首次安装必读.txt`；独立迁入 **153 刊** ISO 4 规则至 `scripts/iso4_rules.json`（150/153 离线秒查），彻底解耦外部脚本依赖。
 
 ### v1.3.4（2026-12-23）
 - **低调品牌与图标**：扩展名、弹窗、卡片顶栏统一为 `SciLens`，胶囊左标与图标重新生成为 `SL`，去掉显眼的 `LLY` 标识，改为设置页底部居中低调署名 `Made by LLY`。
@@ -97,23 +101,27 @@
 ### v1.1
 
 - **新增**：胶囊与卡片全屏 2D 自由拖动 + 本地持久化坐标 + 窗口缩放防出界 + 设置页一键重置位置。
-  - 命名规则对齐你的 v4.5 规范（自动加 `SI` / `Peer Review` 后缀）。
+  - 命名规则对齐 ISO 4 文献归档规范（自动加 `SI` / `Peer Review` 后缀）。
 - **新增**：`downloads.onDeterminingFilename` 同步按标签页接管原站原生下载并重命名（带设置开关与文档后缀保护）。
 - **新增**：Google Scholar 标题 & 摘要双语中文翻译（工具栏 **`[译: 开/关]`** 开关）、卡片摘要一键翻译、IndexedDB 译文缓存、Edge 原生 `Translator` → 免 Key Google 免费翻译 → 自定义 OpenAI 兼容大模型 API 三层方案。
 - **修复**：后台异步补全回来时保留已展开的 `Rank` 抽屉、摘要区、JSON 预览和用户正在编辑的下载标题；延迟 2.6 秒自动复扫 SPA 动态加载的 SI / Peer Review 区块。
 
 ## 五、 手动检查更新与 GitHub 发布（`CattleHerd6/SciLens`）
 
-### 使用者更新方法（师兄 / 女朋友）
+### 下载文件说明（Releases 页面）
+- **`SciLens-Install-v<版本号>.zip`**（首次安装推荐）：解压后包含 `extension/` 与 `更新SciLens.bat`。
+- **`SciLens-v<版本号>.zip`**（更新包）：仅含 `extension/`，供 `更新SciLens.bat` 自动下载并覆盖更新使用。
+
+### 使用者更新方法
 - 插件**不会**后台自动联网检查或推送角标。需要查看新版时，点开弹窗右下角 **「检查更新」** 或设置页第 8 项 **「检查新版本」**。
 - 若发现新版本，双击插件目录内的 **`更新SciLens.bat`**，脚本会自动从 GitHub / 国内镜像拉取新版压缩包、校验 `SHA-256` 并安全覆盖 `extension\`（原有标签、设置和 API Key 均保留）；完成后在 `edge://extensions` / `chrome://extensions` 点击 **「重新加载」** 即可。
 
 ### 维护者发版方法
 1. 修改代码并同步提升 `extension/manifest.json` 与 `extension/shared/constants.js` 中的 `version`。
-2. 运行一键打包脚本（自动跑测试、生成更新包/分发包并写入 `latest.json`）：
+2. 运行一键打包脚本（自动跑测试、生成两个 zip 包并写入 `latest.json`）：
    ```powershell
    node scripts/release.mjs "本次更新说明"
    ```
-3. 将 `latest.json` 及源码推送到 GitHub `CattleHerd6/SciLens` 的 `main` 分支，并在 **Releases → New release**（Tag 填 `v<版本号>`）上传 `release/SciLens-v<版本号>.zip` 点发布即可。
+3. 将 `latest.json`（及 `README.md`）上传/推送到 GitHub `CattleHerd6/SciLens` 的 `main` 分支，并在 **Releases → New release**（Tag 填 `v<版本号>`）同时上传 `release/SciLens-v<版本号>.zip` 与 `release/SciLens-Install-v<版本号>.zip` 后发布即可。
 
 > **合规说明**：本插件仅聚合公开合法开放获取（OA）全文链接与用户在有权限页面（如高校 VPN）可直接访问的附件，不含 Sci-Hub / LibGen 等绕过付费墙功能。
