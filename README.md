@@ -1,10 +1,10 @@
-# SciLens v1.3.5
+# SciLens v1.3.6
 
 面向 **Edge / Chrome Manifest V3** 的学术科研浏览器插件。纯本地离线查表（零会员费、无后端服务器、不限次数），内置 **23,037 本** SCI/SSCI/ESCI/AHCI 期刊数据（含 **近 5 年 2021–2025 IF 走势**、**JIF 百分位**、**Nature Index**、**综述 / Mega-Journal / Under Review 标记**）与 **153 刊** 独立 ISO 4 精准缩写规则（**150/153 核心刊支持离线缩写秒查与弹窗速查**）。
 
 ---
 
-## 一、 核心功能（v1.3.5）
+## 一、 核心功能（v1.3.6）
 
 1. **10 大主流 SCI 检索平台全适配**（均支持直连及高校 WebVPN / EZproxy）：
    - **Google Scholar**（搜索页 + 学者主页）
@@ -32,14 +32,14 @@
 ## 二、 在 Edge / Chrome 中安装与升级
 
 ### 首次安装
-1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.5.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
+1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.6.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
 2. 在浏览器地址栏打开 `edge://extensions` 或 `chrome://extensions`。
 3. 打开 **“开发人员模式 / 开发者模式”** 开关。
 4. 点击 **“加载解压缩的扩展 / 加载已解压的扩展程序”**，选择解压出来的 **`extension`** 文件夹即可。
 
-### 从旧版升级到 v1.3.5
+### 从旧版升级到 v1.3.6
 - 在扩展弹窗或设置页手动点击「检查更新」，双击 `更新SciLens.bat` 覆盖后点扩展页「重新加载」即可。
-- v1.3.5 优化了卡片底栏与弹窗 SVG 排版、交互浮层收起、设置实时热生效、检索栏重置逻辑、大文件流式下载、更新缓存穿透，并将 ISO 4 缩写规则独立迁入本仓库扩充至 **153 刊**（150/153 离线秒查）。
+- v1.3.6 修复了爱思唯尔 ScienceDirect 论文页摘要误抓 Highlights 要点及 `&nbsp;` 实体泄漏问题，并修复近 5 年 IF 走势折线图横轴错误显示像素坐标而非年份的问题。
 
 ---
 
@@ -59,6 +59,11 @@
 ---
 
 ## 四、 版本变更记录
+
+### v1.3.6（2026-12-25）
+- **摘要提取修复**：排除 ScienceDirect `Highlights` / `Graphical abstract` 容器与 SPA JSON 中的 `author-highlights` / `Highlights` 节点（含仅包含 `<dl class="list">` 或 `<ul>` 要点列表且无正文段落的容器），保留化学自由基（如 `OH•`、`•OH`）安全判定；在 `service_worker.js` 中对 API/缓存摘要执行 Highlights 过滤与真实 DOM 摘要兜底优选。
+- **HTML 实体解码**：在 `dom_detector.js` 与 `apis.js` 中补充统一 HTML 命名/数字实体解码（修复 `&nbsp;`、`&#160;` 等实体原样泄漏，兼容常见希腊字母与排版符号）。
+- **IF 走势图修复**：修复 `card.js` `buildIfSparklineSvg` 中对象展开 `{ ...d, x, y }` 覆盖年份字段 `y` 导致横轴显示像素 Y 坐标的 Bug，恢复显示真实年份（如 `2021`–`2025`）。
 
 ### v1.3.5（2026-12-25）
 - **卡片底栏与弹窗排版**：修复 `.sl-popover-slot` 占位导致右下角按钮偏左的问题；统一卡片右下角与弹窗右上角为等高圆角矢量 SVG 按钮；支持点击空白区域或按 `Esc` 优先关闭浮层；JSON 展开后高亮并自动滚到底部；卡片按 `top` 动态限制 `max-height` 防止拖动靠下时底栏出界。
