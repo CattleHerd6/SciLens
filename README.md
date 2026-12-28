@@ -1,10 +1,10 @@
-# SciLens v1.3.6
+# SciLens v1.3.7
 
 面向 **Edge / Chrome Manifest V3** 的学术科研浏览器插件。纯本地离线查表（零会员费、无后端服务器、不限次数），内置 **23,037 本** SCI/SSCI/ESCI/AHCI 期刊数据（含 **近 5 年 2021–2025 IF 走势**、**JIF 百分位**、**Nature Index**、**综述 / Mega-Journal / Under Review 标记**）与 **153 刊** 独立 ISO 4 精准缩写规则（**150/153 核心刊支持离线缩写秒查与弹窗速查**）。
 
 ---
 
-## 一、 核心功能（v1.3.6）
+## 一、 核心功能（v1.3.7）
 
 1. **10 大主流 SCI 检索平台全适配**（均支持直连及高校 WebVPN / EZproxy）：
    - **Google Scholar**（搜索页 + 学者主页）
@@ -32,14 +32,14 @@
 ## 二、 在 Edge / Chrome 中安装与升级
 
 ### 首次安装
-1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.6.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
+1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.7.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
 2. 在浏览器地址栏打开 `edge://extensions` 或 `chrome://extensions`。
 3. 打开 **“开发人员模式 / 开发者模式”** 开关。
 4. 点击 **“加载解压缩的扩展 / 加载已解压的扩展程序”**，选择解压出来的 **`extension`** 文件夹即可。
 
-### 从旧版升级到 v1.3.6
+### 从旧版升级到 v1.3.7
 - 在扩展弹窗或设置页手动点击「检查更新」，双击 `更新SciLens.bat` 覆盖后点扩展页「重新加载」即可。
-- v1.3.6 修复了爱思唯尔 ScienceDirect 论文页摘要误抓 Highlights 要点及 `&nbsp;` 实体泄漏问题，并修复近 5 年 IF 走势折线图横轴错误显示像素坐标而非年份的问题。
+- v1.3.7 修复了 RSC（`pubs.rsc.org`）等 Silverchair 站点点击「正文 PDF」因 Cloudflare 拦截后台 `fetch()` 而直接跳转阅读页的问题：新增原生下载校验、后台静默标签捕获 CDN 重定向及 Silverchair 下划线 DOI（如 `10.1039_c2ee02929d`）自动重命名支持。
 
 ---
 
@@ -59,6 +59,10 @@
 ---
 
 ## 四、 版本变更记录
+
+### v1.3.7（2026-12-28）
+- **Silverchair PDF 直下与重定向捕获**：针对 `pubs.rsc.org` 等启用 Cloudflare 防护的 Silverchair 站点，当后台 `fetch()` 遇到 `403` / 网络错误且目标为已知直链 PDF 端点时，自动依次尝试：① 经 `onDeterminingFilename` + `onChanged` 校验 MIME/状态的原生下载探测（遇 HTML 自动取消并清理）；② 后台静默标签捕获 302 跳转后的签名 CDN PDF 直链（`rscj.silverchair-cdn.com` / `watermark.silverchair.com` 等）后关闭标签并按规范重命名下载；③ 若仍停留在人机验证页，则直接切到该标签避免重复开窗。
+- **Silverchair 解析与下划线 DOI 重命名**：`pdf_resolver.js` 新增 `watermark.silverchair.com`、`data-pdf-url`、`pdfLink`/`fileUrl` 支持；`service_worker.js` 支持将 CDN 路径中的下划线 DOI（如 `10.1039_c2ee02929d`）匹配回当前论文（`10.1039/c2ee02929d`）并正确接管重命名。
 
 ### v1.3.6（2026-12-25）
 - **摘要提取修复**：排除 ScienceDirect `Highlights` / `Graphical abstract` 容器与 SPA JSON 中的 `author-highlights` / `Highlights` 节点（含仅包含 `<dl class="list">` 或 `<ul>` 要点列表且无正文段落的容器），保留化学自由基（如 `OH•`、`•OH`）安全判定；在 `service_worker.js` 中对 API/缓存摘要执行 Highlights 过滤与真实 DOM 摘要兜底优选。
