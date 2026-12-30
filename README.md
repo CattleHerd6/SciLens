@@ -1,10 +1,10 @@
-# SciLens v1.3.7
+# SciLens v1.3.8
 
 面向 **Edge / Chrome Manifest V3** 的学术科研浏览器插件。纯本地离线查表（零会员费、无后端服务器、不限次数），内置 **23,037 本** SCI/SSCI/ESCI/AHCI 期刊数据（含 **近 5 年 2021–2025 IF 走势**、**JIF 百分位**、**Nature Index**、**综述 / Mega-Journal / Under Review 标记**）与 **153 刊** 独立 ISO 4 精准缩写规则（**150/153 核心刊支持离线缩写秒查与弹窗速查**）。
 
 ---
 
-## 一、 核心功能（v1.3.7）
+## 一、 核心功能（v1.3.8）
 
 1. **10 大主流 SCI 检索平台全适配**（均支持直连及高校 WebVPN / EZproxy）：
    - **Google Scholar**（搜索页 + 学者主页）
@@ -32,14 +32,14 @@
 ## 二、 在 Edge / Chrome 中安装与升级
 
 ### 首次安装
-1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.7.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
+1. 前往 [Releases](https://github.com/CattleHerd6/SciLens/releases/latest) 下载 **`SciLens-Install-v1.3.8.zip`** 并解压到一个固定目录（解压后含 `extension/` 文件夹、`更新SciLens.bat` 与 `首次安装必读.txt`）。
 2. 在浏览器地址栏打开 `edge://extensions` 或 `chrome://extensions`。
 3. 打开 **“开发人员模式 / 开发者模式”** 开关。
 4. 点击 **“加载解压缩的扩展 / 加载已解压的扩展程序”**，选择解压出来的 **`extension`** 文件夹即可。
 
-### 从旧版升级到 v1.3.7
+### 从旧版升级到 v1.3.8
 - 在扩展弹窗或设置页手动点击「检查更新」，双击 `更新SciLens.bat` 覆盖后点扩展页「重新加载」即可。
-- v1.3.7 修复了 RSC（`pubs.rsc.org`）等 Silverchair 站点点击「正文 PDF」因 Cloudflare 拦截后台 `fetch()` 而直接跳转阅读页的问题：新增原生下载校验、后台静默标签捕获 CDN 重定向及 Silverchair 下划线 DOI（如 `10.1039_c2ee02929d`）自动重命名支持。
+- v1.3.8 为安全与稳定性维护版：收紧后台消息来源校验与配置白名单，修复下载状态竞态/4xx 误触发/DOI 边界碰撞，改进摘要 Highlights 过滤、化学式与自由基排版、IF 走势图空值处理、SPA 状态清理、多年份 CSV 导入、更新脚本 CDN 复核与跨平台 ZIP 路径格式。
 
 ---
 
@@ -60,6 +60,12 @@
 
 ## 四、 版本变更记录
 
+### v1.3.8（2026-12-30）
+- **安全与权限收紧**：`TEST_TRANSLATE` 强制校验扩展特权页面来源，非特权 `SAVE_SETTINGS` 仅允许写入 `cardPos` / `capsulePos` / `gsTranslateEnabled` 白名单字段，杜绝页面脚本读取或篡改 API Key 及更新仓库配置。
+- **下载链路与 DOI 边界修复**：修复原生下载早期 `interrupted` 竞态、超时未取消下载及 Stage 3 回退状态；仅在 `401`/`403`/`429`/`503`/网络错误时触发拦截回退，避免 404/410/500 死链打开验证标签；补强 DOI 与 `isUrlForeignArticle` 边界校验，避免前缀相同兄弟论文附件误重命名。
+- **摘要、公式与界面稳定性**：改进 OpenAlex 扁平化要点与 Crossref XML Highlights 过滤、块级标签换行间隔、`pH < 5` 等不等式与自由基空格保留、IF 走势图空值跳过、SPA 节点回收/卸载清理、`OPEN_CARD_ON_PAGE` 切页竞态及 `customTags`/`useZhTitle` 实时同步。
+- **数据导入、更新脚本与打包兼容**：多年份 JCR CSV 的 `multiCatCols` 改为选用最新年份分区与排名；`applyJcrOverrideToRecord` 保留 `jciQ` 并深拷贝 `c` 防止污染内存对象；`更新SciLens.bat` 在 `jsDelivr` 返回高于本地版本时仍继续复核权威源以防跳过版本，并收紧临时目录前缀判定、避免 `extension.bak` 占用触发误回滚；`release.mjs` 改用 `.NET ZipArchive` 生成 POSIX `/` 路径压缩包，兼容 Windows / macOS / Linux 解压。
+
 ### v1.3.7（2026-12-28）
 - **Silverchair PDF 直下与重定向捕获**：针对 `pubs.rsc.org` 等启用 Cloudflare 防护的 Silverchair 站点，当后台 `fetch()` 遇到 `403` / 网络错误且目标为已知直链 PDF 端点时，自动依次尝试：① 经 `onDeterminingFilename` + `onChanged` 校验 MIME/状态的原生下载探测（遇 HTML 自动取消并清理）；② 后台静默标签捕获 302 跳转后的签名 CDN PDF 直链（`rscj.silverchair-cdn.com` / `watermark.silverchair.com` 等）后关闭标签并按规范重命名下载；③ 若仍停留在人机验证页，则直接切到该标签避免重复开窗。
 - **Silverchair 解析与下划线 DOI 重命名**：`pdf_resolver.js` 新增 `watermark.silverchair.com`、`data-pdf-url`、`pdfLink`/`fileUrl` 支持；`service_worker.js` 支持将 CDN 路径中的下划线 DOI（如 `10.1039_c2ee02929d`）匹配回当前论文（`10.1039/c2ee02929d`）并正确接管重命名。
@@ -77,7 +83,7 @@
 
 ### v1.3.4（2026-12-23）
 - **低调品牌与图标**：扩展名、弹窗、卡片顶栏统一为 `SciLens`，胶囊左标与图标重新生成为 `SL`，去掉显眼的 `LLY` 标识，改为设置页底部居中低调署名 `Made by LLY`。
-- **开箱免梯子翻译**：新增国内直连的微软 Edge 免费翻译通道（`bing_free`），`auto` 模式按 **浏览器本地 → 微软 Edge → Google（超时收紧至 4.5s）→ 自定义大模型** 顺序自动切换；设置页新增「下载浏览器本地翻译包」按钮；卡片摘要翻译失败时保留可读中文错误提示与「重试 / 去设置」按钮。
+- **开箱直连双语翻译**：新增国内直连的微软 Edge 免费翻译通道（`bing_free`），`auto` 模式按 **浏览器本地 → 微软 Edge → Google（超时收紧至 4.5s）→ 自定义大模型** 顺序自动切换；设置页新增「下载浏览器本地翻译包」按钮；卡片摘要翻译失败时保留可读中文错误提示与「重试 / 去设置」按钮。
 - **ORCID 准确率提升**：新增 ISO 7064 MOD 11-2 校验与网页作者栏一手 ORCID DOM 提取；区分 OpenAlex `raw_orcid`（一手）与 `author.orcid`（同名消歧推测），禁止 Pass 2 姓+首字母复制 ORCID，并对同篇论文重复 ORCID 去重防串号；默认仅显示一手绿色 `iD`，设置页可按需开启灰标推测 `iD?`。
 
 ### v1.3.3（2026-12-23）
@@ -118,7 +124,7 @@
 ## 五、 手动检查更新与 GitHub 发布（`CattleHerd6/SciLens`）
 
 ### 下载文件说明（Releases 页面）
-- **`SciLens-Install-v<版本号>.zip`**（首次安装推荐）：解压后包含 `extension/` 与 `更新SciLens.bat`。
+- **`SciLens-Install-v<版本号>.zip`**（首次安装推荐）：解压后包含 `extension/`、`更新SciLens.bat` 与 `首次安装必读.txt`。
 - **`SciLens-v<版本号>.zip`**（更新包）：仅含 `extension/`，供 `更新SciLens.bat` 自动下载并覆盖更新使用。
 
 ### 使用者更新方法

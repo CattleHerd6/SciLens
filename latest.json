@@ -1,11 +1,11 @@
 {
   "name": "SciLens",
-  "version": "1.3.7",
-  "date": "2026-12-28",
-  "notes": "修复RSC等Silverchair站点正文PDF直下跳转问题（新增原生下载校验、后台静默捕获CDN重定向与下划线DOI重命名）",
+  "version": "1.3.8",
+  "date": "2026-12-30",
+  "notes": "安全修复与全面稳定性升级：封堵内容脚本越权访问API Key漏洞，加固下载校验竞态/超时取消/HTTP状态边界/DOI边界，修复摘要Highlights与化学式/自由基解析、走势图null处理、SPA清理、多年份CSV、跨平台POSIX压缩包与更新源复核",
   "repo": "CattleHerd6/SciLens",
-  "asset": "SciLens-v1.3.7.zip",
-  "downloadUrl": "https://github.com/CattleHerd6/SciLens/releases/download/v1.3.7/SciLens-v1.3.7.zip",
-  "releaseUrl": "https://github.com/CattleHerd6/SciLens/releases/tag/v1.3.7",
-  "sha256": "32e409a260df609d9cbff9b225a384c086b195c86d39d80dfe91dab547b0d582"
+  "asset": "SciLens-v1.3.8.zip",
+  "downloadUrl": "https://github.com/CattleHerd6/SciLens/releases/download/v1.3.8/SciLens-v1.3.8.zip",
+  "releaseUrl": "https://github.com/CattleHerd6/SciLens/releases/tag/v1.3.8",
+  "sha256": "9e872a130a95508734d77ee0da81c262062e2398f1a004c8a265856fab091ad9"
 }
